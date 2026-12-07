@@ -1,0 +1,6 @@
+{
+    "TCP": {
+      "80":  { "TCPForward": "172.30.0.3:8080", "ProxyProtocol": 2 },
+      "443": { "TCPForward": "172.30.0.3:8443", "ProxyProtocol": 2 }
+    }
+  }

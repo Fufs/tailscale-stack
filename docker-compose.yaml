@@ -1,0 +1,23 @@
+services:
+  tunnel:
+    image: tailscale/tailscale:latest
+    environment:
+      - TS_AUTHKEY
+      - TS_HOSTNAME
+      - TS_SERVE_CONFIG=/config/ts-serve.json
+      - TS_STATE_DIR=/var/lib/tailscale
+    networks:
+      default:
+        ipv4_address: "172.30.0.2"
+    volumes:
+      - ./state:/var/lib/tailscale
+      - ./config:/config
+    cap_add:
+      - net_admin
+      - net_raw
+    restart: unless-stopped
+
+networks:
+  default:
+    name: tailscale.ext
+    external: true
